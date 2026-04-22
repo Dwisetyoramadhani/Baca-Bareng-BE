@@ -35,6 +35,9 @@ class BookController extends Controller
                 'genre_id' => 'required|exists:genres,id',
                 'title' => 'required|string',
                 'description' => 'required|string',
+                'penerbit' => 'required|string',
+                'penulis' => 'required|string',
+                'tahun' => 'required|string',
                 'image' => 'required|image|mimes:jpg,jpeg,png|max:2048'
             ]);
 
@@ -48,6 +51,9 @@ class BookController extends Controller
                 'genre_id' => $validate['genre_id'],
                 'title' => $validate['title'],
                 'description' => $validate['description'],
+                'penerbit'=>$validate['penerbit'],
+                'penulis'=>$validate['penulis'],
+                'tahun'=>$validate['tahun'],
                 'image' => $path
             ]);
 
@@ -82,6 +88,9 @@ class BookController extends Controller
                 'genre_id' => 'nullable|exists:genres,id',
                 'title' => 'nullable|string',
                 'description' => 'nullable|string',
+                'penerbit' => 'nullable|string',
+                'penulis' => 'nullable|string',
+                'tahun' => 'nullable|string',
                 'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
             ]);
 

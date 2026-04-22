@@ -20,6 +20,7 @@ class AuthController extends Controller
             $user = User::create([
                 'name' => $validate['name'],
                 'email' => $validate['email'],
+                'role' => 'user',
                 'password' => Hash::make($validate['password'])
             ]);
 

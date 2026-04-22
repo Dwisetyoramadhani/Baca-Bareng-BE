@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\GenreController;
+use App\Http\Controllers\RestoreBookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -13,3 +14,7 @@ Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth
 
 Route::resource('/genres', GenreController::class)->middleware('auth:sanctum');
 Route::resource('/books', BookController::class)->middleware('auth:sanctum');
+
+Route::get('/trash', [RestoreBookController::class, 'getTrash'])->middleware('auth:sanctum');
+Route::post('/restore/{id}', [RestoreBookController::class, 'restore'])->middleware('auth:sanctum');
+Route::get('/force-delete/{id}', [RestoreBookController::class, 'restore'])->middleware('auth:sanctum');
