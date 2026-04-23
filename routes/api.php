@@ -14,6 +14,7 @@ Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth
 
 Route::resource('/genres', GenreController::class)->middleware('auth:sanctum');
 Route::resource('/books', BookController::class)->middleware('auth:sanctum');
+Route::post('/books/import', [BookController::class, 'importBook'])->middleware('auth:sanctum');
 
 Route::get('/trash', [RestoreBookController::class, 'getTrash'])->middleware('auth:sanctum');
 Route::post('/restore/{id}', [RestoreBookController::class, 'restore'])->middleware('auth:sanctum');
